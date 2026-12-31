@@ -1,598 +1,709 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101113">
 
-<title>Unload — Let it out. Take one step.</title>
-<meta name="theme-color" content="#eaf7ef">
-<meta name="description" content="A calm space to unload worries and find one small next step.">
+  <title>NEXT — A clearer next step</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  color-scheme: light;
-  --bg: #eaf7ef;
-  --card: #ffffff;
-  --ink: #183b2c;
-  --soft: #668071;
-  --green: #26845b;
-  --green-dark: #176541;
-  --mint: #d6f1df;
-  --yellow: #f6d875;
-  --border: #dcece1;
-  --shadow: 0 8px 30px rgba(36, 91, 61, .07);
-}
+  <style>
+    :root {
+      --bg: #101113;
+      --surface: #191b1f;
+      --surface2: #22252a;
+      --border: #30343a;
+      --text: #f3f4f6;
+      --muted: #a0a5ae;
+      --accent: #8bd8c1;
+      --danger: #ff8585;
+    }
 
-* { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Nunito, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-}
+    [hidden] {
+      display: none !important;
+    }
 
-button, textarea { font: inherit; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Nunito", sans-serif;
+    }
 
-button:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 3px solid #d5a900;
-  outline-offset: 4px;
-}
+    button, textarea {
+      font: inherit;
+    }
 
-main {
-  width: 100%;
-  max-width: 520px;
-  min-height: 100vh;
-  margin: auto;
-  padding: max(26px, env(safe-area-inset-top))
-           20px
-           max(30px, env(safe-area-inset-bottom));
-}
+    button {
+      cursor: pointer;
+    }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 45px;
-}
+    header {
+      height: 72px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
 
-.brand {
-  font-size: 1.65rem;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
 
-.brand span { color: var(--green); }
+    .logo span {
+      color: var(--accent);
+    }
 
-.tag {
-  background: var(--mint);
-  color: var(--green-dark);
-  padding: 6px 12px;
-  border-radius: 30px;
-  font-size: .75rem;
-  font-weight: 800;
-}
+    .header-actions {
+      display: flex;
+      gap: 9px;
+    }
 
-section { animation: appear .35s ease; }
+    .small-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .small-btn:hover {
+      background: var(--surface2);
+    }
 
-h1 {
-  font-size: clamp(2rem, 8vw, 2.8rem);
-  line-height: 1.13;
-  letter-spacing: -1.5px;
-  margin: 0 0 14px;
-  font-weight: 900;
-}
+    main {
+      width: min(100% - 32px, 620px);
+      margin: 75px auto 50px;
+    }
 
-h2 {
-  font-size: 1.8rem;
-  line-height: 1.2;
-  margin: 0 0 12px;
-  font-weight: 900;
-}
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-p {
-  color: var(--soft);
-  margin: 0 0 18px;
-}
+    h1 {
+      font-size: clamp(34px, 7vw, 49px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin: 15px 0;
+    }
 
-.intro { margin-bottom: 28px; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
 
-.emoji {
-  font-size: 2rem;
-  margin-bottom: 16px;
-}
+    .input-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
 
-.label {
-  display: block;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
+    textarea {
+      width: 100%;
+      min-height: 145px;
+      resize: vertical;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
 
-textarea {
-  display: block;
-  width: 100%;
-  min-height: 155px;
-  resize: vertical;
-  border: 2px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
-  color: var(--ink);
-  padding: 18px;
-  font-size: 1rem;
-  line-height: 1.6;
-  box-shadow: var(--shadow);
-}
+    textarea::placeholder {
+      color: #777d87;
+    }
 
-textarea::placeholder { color: #94aa9b; }
+    .input-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
 
-button, a.btn {
-  min-height: 52px;
-  border: 0;
-  border-radius: 16px;
-  padding: 13px 21px;
-  background: var(--green);
-  color: white;
-  font-weight: 900;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform .15s, background .15s;
-}
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-button:active { transform: scale(.97); }
+    .primary-btn {
+      background: var(--accent);
+      color: #101a17;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 22px;
+      font-weight: 800;
+    }
 
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
+    .primary-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
 
-.primary {
-  width: 100%;
-  margin-top: 16px;
-  font-size: 1.05rem;
-}
+    .help-option {
+      margin-top: 15px;
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1px solid #654343;
+      color: #ffaaaa;
+      border-radius: 12px;
+      font-weight: 700;
+    }
 
-.primary:hover { background: var(--green-dark); }
+    .help-option:hover {
+      background: #291c1c;
+    }
 
-.alt {
-  background: var(--mint);
-  color: var(--green-dark);
-}
+    .privacy {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
 
-.note {
-  font-size: .8rem;
-  margin-top: 16px;
-}
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 25px;
+    }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 23px;
-  padding: 22px;
-  margin: 22px 0;
-  box-shadow: var(--shadow);
-}
+    .mode-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-.card p {
-  color: var(--ink);
-  margin: 0;
-}
+    .result-card h2 {
+      font-size: 27px;
+      margin: 12px 0;
+    }
 
-.action-title {
-  font-size: 1.05rem;
-  font-weight: 900;
-  margin-bottom: 10px;
-}
+    .result-text {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
 
-#stone {
-  display: block;
-  width: 100%;
-  min-height: 210px;
-  border-radius: 45% 55% 50% 50%;
-  background: var(--yellow);
-  color: #4d3c09;
-  padding: 25px;
-  overflow-wrap: anywhere;
-  font-size: 1.1rem;
-  box-shadow: 0 12px 24px rgba(145, 113, 25, .13);
-  transition: transform .2s, opacity .3s;
-}
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
 
-#circle {
-  width: 190px;
-  height: 190px;
-  margin: 35px auto;
-  border-radius: 50%;
-  background: var(--mint);
-  border: 9px solid #b8e4c8;
-  box-shadow: 0 0 0 14px rgba(184, 228, 200, .2);
-  transform: scale(.65);
-  transition: transform 4s ease-in-out;
-}
+    .secondary-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 16px;
+    }
 
-#word {
-  text-align: center;
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--green-dark);
-}
+    .help-card {
+      border-color: #654343;
+    }
 
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 15px;
-}
+    .help-card .mode-label {
+      color: #ffaaaa;
+    }
 
-.actions button { width: 100%; }
+    .support-link {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      margin-top: 12px;
+      font-weight: 700;
+    }
 
-#help .card {
-  border-color: #f0d6a0;
-  background: #fffaf0;
-}
+    .breathing-circle {
+      width: 145px;
+      height: 145px;
+      margin: 30px auto;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      animation: breathe 8s ease-in-out infinite;
+    }
 
-.help-call {
-  width: 100%;
-  margin-top: 12px;
-}
+    @keyframes breathe {
+      0%, 100% { transform: scale(.85); opacity: .7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
 
-#msg, #stillMsg {
-  font-weight: 800;
-  min-height: 0;
-}
+    .history-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(0,0,0,.65);
+      display: flex;
+      justify-content: flex-end;
+    }
 
-footer {
-  text-align: center;
-  margin-top: 55px;
-  font-size: .78rem;
-  color: var(--soft);
-}
+    .history-content {
+      width: min(100%, 370px);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 24px;
+    }
 
-[hidden] { display: none !important; }
+    .history-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
 
-@media(max-width: 380px) {
-  main { padding-left: 16px; padding-right: 16px; }
-  header { margin-bottom: 35px; }
-  #circle { width: 165px; height: 165px; }
-}
+    .history-heading h2 {
+      margin: 0;
+    }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+    .history-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .history-item span {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #707680;
+      font-size: 12px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0 16px;
+      }
+
+      main {
+        margin-top: 50px;
+      }
+
+      .hint {
+        max-width: 130px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<main>
 
 <header>
-  <div class="brand">unload<span>.</span></div>
-  <div class="tag">YOUR CALM SPACE</div>
+  <div class="logo">NEXT<span>.</span></div>
+
+  <div class="header-actions">
+    <button class="small-btn" id="historyBtn">History</button>
+    <button class="small-btn" id="newChatBtn">+ New Chat</button>
+  </div>
 </header>
 
-<section id="home">
-  <div class="emoji">🌿</div>
+<main>
 
-  <div class="intro">
-    <h1>Let it out.<br>Take one step.</h1>
-    <p>You don't have to figure everything out right now. Start by telling us what's bothering you.</p>
-  </div>
+  <section id="home">
+    <div class="eyebrow">A clearer next step</div>
 
-  <label class="label" for="t">What's on your mind?</label>
+    <h1>What's on<br>your mind?</h1>
 
-  <textarea id="t" maxlength="1500"
-    placeholder="Write whatever is bothering you..."
-    aria-label="What is bothering you"></textarea>
+    <p class="subtitle">
+      Write what's happening. NEXT will try to understand
+      what you need and suggest a small next step.
+    </p>
 
-  <button class="primary" id="go">Help me →</button>
+    <div class="input-card">
+      <textarea
+        id="message"
+        maxlength="1500"
+        placeholder="Tell NEXT what's happening..."
+        aria-label="Your message"
+      ></textarea>
 
-  <p class="note">
-    Your text may be sent to an AI service to choose support.
-    Avoid names and private information. Your worry is not intentionally saved by this app.
-  </p>
-
-  <p id="msg" role="status" aria-live="polite"></p>
-</section>
-
-<section id="step" hidden>
-  <div class="emoji">🌱</div>
-  <h2>One small step</h2>
-  <p>You don't need to solve everything today.</p>
-
-  <div class="card">
-    <div class="action-title">Try this:</div>
-    <p id="stepText"></p>
-  </div>
-
-  <p>Just focus on this one thing. The rest can wait.</p>
-</section>
-
-<section id="smash" hidden>
-  <div class="emoji">🪨</div>
-  <h2>Let it go</h2>
-  <p>You can pause and take a moment away from what is bothering you.</p>
-
-  <button id="stone" aria-label="Tap the stone five times"></button>
-
-  <p id="smashText" role="status" aria-live="polite">
-    Tap the stone 5 times.
-  </p>
-</section>
-
-<section id="calm" hidden>
-  <div class="emoji">🌿</div>
-  <h2>Slow down.</h2>
-  <p>Follow the circle. Breathe in as it grows, and breathe out as it shrinks. Keep it comfortable.</p>
-
-  <div id="circle"></div>
-  <p id="word" aria-live="polite">Get comfortable.</p>
-
-  <button class="alt primary" id="snd">Play calm sound</button>
-</section>
-
-<section id="help" hidden>
-  <div class="emoji">💚</div>
-  <h2>You don't have to handle this alone.</h2>
-
-  <div class="card">
-    <p>Please talk to a trusted person now. You deserve support. In India, Tele-MANAS provides free mental health support day and night. If you are in immediate danger, call 112.</p>
-  </div>
-
-  <a class="btn help-call" href="tel:14416">Call Tele-MANAS 14416</a>
-  <a class="btn help-call" href="tel:112">Call Emergency 112</a>
-</section>
-
-<div id="after" hidden>
-  <div style="margin-top:30px">
-    <p>Want to try something different?</p>
-
-    <div class="actions">
-      <button class="alt" data-m="step">🌱 Small step</button>
-      <button class="alt" data-m="smash">🪨 Smash</button>
-      <button class="alt" data-m="calm">🌿 Breathe</button>
-      <button id="back">I'm done</button>
+      <div class="input-bottom">
+        <span class="hint">You can write naturally.</span>
+        <button class="primary-btn" id="goBtn">Continue →</button>
+      </div>
     </div>
 
-    <p id="stillMsg" role="status" aria-live="polite"></p>
-    <button class="alt primary" id="still">I still need support</button>
-  </div>
-</div>
+    <button class="help-option" id="helpBtn">
+      I need help now
+    </button>
 
-<footer>
-  Made for moments when life feels heavy.
-</footer>
+    <p class="privacy">
+      Your message is sent to an AI service to generate a response.
+      Avoid sharing names or private information.
+      This app does not intentionally save your message.
+    </p>
+
+    <p class="error" id="errorMsg" role="alert" hidden></p>
+  </section>
+
+  <section id="resultSection" hidden>
+    <div class="eyebrow">NEXT understood</div>
+
+    <div class="result-card">
+      <div class="mode-label" id="modeLabel"></div>
+      <h2 id="resultTitle"></h2>
+      <p class="result-text" id="resultText"></p>
+
+      <div class="result-actions">
+        <button class="primary-btn" id="againBtn">Continue</button>
+        <button class="secondary-btn" id="newFromResultBtn">New Chat</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="helpSection" hidden>
+    <div class="result-card help-card">
+      <div class="mode-label">Human support</div>
+      <h2>You deserve support.</h2>
+
+      <p class="result-text">
+        If you feel unsafe or someone may be in danger,
+        please contact a trusted adult or someone who can
+        help you in person.
+
+        If there is immediate danger in India, call emergency
+        services at 112.
+
+        You do not have to handle this alone.
+      </p>
+
+      <a class="support-link" href="tel:112">
+        Call emergency services — 112
+      </a>
+
+      <a class="support-link" href="tel:14416">
+        Tele-MANAS support — 14416
+      </a>
+
+      <div class="result-actions">
+        <button class="secondary-btn" id="backBtn">
+          Back to NEXT
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="historyPanel" class="history-panel" hidden>
+    <div class="history-content">
+      <div class="history-heading">
+        <h2>History</h2>
+        <button class="small-btn" id="closeHistoryBtn">Close</button>
+      </div>
+
+      <p class="hint">
+        History is temporary and disappears when you refresh the page.
+      </p>
+
+      <div id="historyList"></div>
+
+      <button class="secondary-btn" id="clearHistoryBtn">
+        Clear history
+      </button>
+    </div>
+  </section>
 
 </main>
 
+<footer>
+  NEXT — One step at a time.
+</footer>
+
 <script>
-const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
-const DANGER =
-/suicid|kill (myself|me)|end (my life|it all)|want to die|wanna die|hurt(ing)? myself|self.?harm|cut(ting)? myself|no reason to live|don'?t want to live|better off without me|saaga|sethu|தற்கொலை|சாக/i;
+  const home = $("home");
+  const resultSection = $("resultSection");
+  const helpSection = $("helpSection");
+  const historyPanel = $("historyPanel");
 
-let text = "";
-let step = "";
-let timer = null;
-let hits = 0;
-let busy = false;
-let ac = null;
+  const messageInput = $("message");
+  const goBtn = $("goBtn");
+  const errorMsg = $("errorMsg");
 
-function quiet() {
-  if (ac) {
-    ac.close().catch(() => {});
-    ac = null;
+  let busy = false;
+  let history = [];
+
+  const MODE_INFO = {
+    step: {
+      title: "Let's take one small step.",
+      label: "Action"
+    },
+    smash: {
+      title: "Let's make space for that frustration.",
+      label: "Release"
+    },
+    calm: {
+      title: "Take a moment.",
+      label: "Calm"
+    },
+    help: {
+      title: "Let's find human support.",
+      label: "Support"
+    },
+    clarify: {
+      title: "Let's understand a little more.",
+      label: "Clarify"
+    }
+  };
+
+  function show(section) {
+    home.hidden = section !== "home";
+    resultSection.hidden = section !== "result";
+    helpSection.hidden = section !== "help";
+    historyPanel.hidden = true;
   }
-  $("snd").textContent = "Play calm sound";
-}
 
-function show(mode) {
-  clearInterval(timer);
-  timer = null;
-  quiet();
+  function newChat() {
+    messageInput.value = "";
+    errorMsg.hidden = true;
+    errorMsg.textContent = "";
+    show("home");
+    messageInput.focus();
+  }
 
-  $("stillMsg").textContent = "";
+  function showHelp() {
+    show("help");
+  }
 
-  ["home", "step", "smash", "calm", "help"].forEach(id => {
-    $(id).hidden = id !== mode;
+  function displayResult(result) {
+    const info = MODE_INFO[result.mode];
+
+    if (!info) {
+      throw new Error("Unknown response mode");
+    }
+
+    $("modeLabel").textContent = info.label;
+    $("resultTitle").textContent = info.title;
+    $("resultText").textContent = result.step;
+
+    show("result");
+
+    history.unshift({
+      mode: result.mode,
+      text: messageInput.value.trim(),
+      step: result.step
+    });
+
+    history = history.slice(0, 20);
+  }
+
+  async function classifyMessage() {
+    const text = messageInput.value.trim();
+
+    errorMsg.hidden = true;
+    errorMsg.textContent = "";
+
+    if (!text) {
+      errorMsg.textContent = "Please write something first.";
+      errorMsg.hidden = false;
+      return;
+    }
+
+    if (busy) return;
+
+    busy = true;
+    goBtn.disabled = true;
+    goBtn.textContent = "Thinking...";
+
+    try {
+      const response = await fetch("/api/sort", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(
+          data?.error || "NEXT is temporarily unavailable."
+        );
+      }
+
+      if (
+        !data ||
+        !MODE_INFO[data.mode] ||
+        typeof data.step !== "string"
+      ) {
+        throw new Error("NEXT received an invalid response.");
+      }
+
+      displayResult(data);
+
+    } catch (error) {
+      errorMsg.textContent =
+        error.message ||
+        "NEXT could not respond safely. Please try again.";
+
+      errorMsg.hidden = false;
+
+    } finally {
+      busy = false;
+      goBtn.disabled = false;
+      goBtn.textContent = "Continue →";
+    }
+  }
+
+  function renderHistory() {
+    const list = $("historyList");
+    list.replaceChildren();
+
+    if (history.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "hint";
+      empty.textContent = "No history yet.";
+      list.appendChild(empty);
+      return;
+    }
+
+    history.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.className = "history-item";
+
+      const title = document.createElement("strong");
+      title.textContent = item.mode;
+
+      const text = document.createElement("span");
+      text.textContent = item.text;
+
+      button.append(title, text);
+
+      button.addEventListener("click", () => {
+        messageInput.value = item.text;
+
+        $("modeLabel").textContent =
+          MODE_INFO[item.mode].label;
+
+        $("resultTitle").textContent =
+          MODE_INFO[item.mode].title;
+
+        $("resultText").textContent = item.step;
+
+        show("result");
+      });
+
+      list.appendChild(button);
+    });
+  }
+
+  goBtn.addEventListener("click", classifyMessage);
+
+  messageInput.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey
+    ) {
+      event.preventDefault();
+      classifyMessage();
+    }
   });
 
-  $("after").hidden = mode === "home" || mode === "help";
+  $("helpBtn").addEventListener("click", showHelp);
+  $("backBtn").addEventListener("click", newChat);
+  $("newChatBtn").addEventListener("click", newChat);
+  $("newFromResultBtn").addEventListener("click", newChat);
+  $("againBtn").addEventListener("click", newChat);
 
-  if (mode === "step") {
-    $("stepText").textContent = step ||
-      "Write the problem as one line. Then choose one thing you can do about it in 10 minutes.";
-  }
+  $("historyBtn").addEventListener("click", () => {
+    renderHistory();
+    historyPanel.hidden = false;
+  });
 
-  if (mode === "smash") {
-    hits = 0;
-    const stone = $("stone");
-    stone.textContent = text.slice(0, 120) || "Let it go";
-    stone.disabled = false;
-    stone.style.transform = "";
-    stone.style.opacity = "1";
-    $("smashText").textContent = "Tap the stone 5 times.";
-  }
+  $("closeHistoryBtn").addEventListener("click", () => {
+    historyPanel.hidden = true;
+  });
 
-  if (mode === "calm") {
-    let inhale = false;
+  $("clearHistoryBtn").addEventListener("click", () => {
+    history = [];
+    renderHistory();
+  });
 
-    const breathe = () => {
-      inhale = !inhale;
-      $("circle").style.transform =
-        inhale ? "scale(1)" : "scale(.65)";
-      $("word").textContent =
-        inhale ? "Breathe in gently" : "Breathe out slowly";
-    };
-
-    $("circle").style.transform = "scale(.65)";
-    $("word").textContent = "Get comfortable.";
-
-    setTimeout(() => {
-      if (!$("calm").hidden) {
-        breathe();
-        timer = setInterval(breathe, 4000);
-      }
-    }, 100);
-  }
-
-  window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-function guess(t) {
-  if (/panic|anxious|relax|tired|sleep|scared|stress|overthink|heart/i.test(t))
-    return "calm";
-
-  if (/angry|insult|hate|shout|scold|fight|cheat|unfair|annoy|kovam/i.test(t))
-    return "smash";
-
-  return "step";
-}
-
-$("go").onclick = async () => {
-  if (busy) return;
-
-  text = $("t").value.trim();
-  step = "";
-
-  if (!text) {
-    $("msg").textContent = "Write something first, even one line.";
-    return;
-  }
-
-  if (DANGER.test(text)) {
-    show("help");
-    return;
-  }
-
-  busy = true;
-  $("go").disabled = true;
-  $("msg").textContent = "Finding a helpful next step...";
-
-  let mode = guess(text);
-
-  try {
-    const res = await fetch("/api/sort", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({text}),
-      signal: AbortSignal.timeout(12000)
-    });
-
-    if (!res.ok) throw new Error("API unavailable");
-
-    const result = await res.json();
-
-    if (result.mode === "help") {
-      mode = "help";
-    } else if (["step", "smash", "calm"].includes(result.mode)) {
-      mode = result.mode;
+  historyPanel.addEventListener("click", (event) => {
+    if (event.target === historyPanel) {
+      historyPanel.hidden = true;
     }
+  });
 
-    if (typeof result.step === "string") {
-      step = result.step.slice(0, 250);
-    }
-
-  } catch (error) {
-    // Use the local fallback if the API is unavailable.
-    mode = guess(text);
-  } finally {
-    busy = false;
-    $("go").disabled = false;
-    $("msg").textContent = "";
-  }
-
-  show(mode);
-};
-
-$("stone").onclick = () => {
-  const stone = $("stone");
-  if (hits >= 5) return;
-
-  hits++;
-
-  stone.style.transform =
-    `scale(${1 - hits * .12}) rotate(${hits % 2 ? 5 : -5}deg)`;
-
-  if (hits >= 5) {
-    stone.disabled = true;
-    stone.style.opacity = "0";
-    $("smashText").textContent =
-      "Pause here. You can let this moment pass.";
-  } else {
-    $("smashText").textContent =
-      `${5 - hits} more taps.`;
-  }
-};
-
-$("snd").onclick = () => {
-  if (ac) {
-    quiet();
-    return;
-  }
-
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
-
-  try {
-    ac = new Audio();
-
-    if (ac.state === "suspended") ac.resume();
-
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0, ac.currentTime);
-    gain.gain.linearRampToValueAtTime(.035, ac.currentTime + 2);
-
-    gain.connect(ac.destination);
-
-    [174, 261, 348].forEach(frequency => {
-      const oscillator = ac.createOscillator();
-      oscillator.frequency.value = frequency;
-      oscillator.connect(gain);
-      oscillator.start();
-    });
-
-    $("snd").textContent = "Stop sound";
-  } catch (error) {
-    quiet();
-  }
-};
-
-document.querySelectorAll("[data-m]").forEach(button => {
-  button.onclick = () => show(button.dataset.m);
-});
-
-$("still").onclick = () => {
-  show("calm");
-  $("stillMsg").textContent =
-    "Take your time. You can also talk to someone you trust or call Tele-MANAS 14416.";
-};
-
-$("back").onclick = () => {
-  $("t").value = "";
-  text = "";
-  step = "";
   show("home");
-};
 </script>
+
 </body>
 </html>
