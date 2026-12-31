@@ -4,804 +4,855 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101113">
-<meta name="description" content="NEXT — Your AI Space">
-
-<title>NEXT — Your AI Space</title>
+<meta name="theme-color" content="#ffffff">
+<title>NEXT — A clearer next step</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  color-scheme: dark;
-  --bg:#101113;
-  --surface:#191b1f;
-  --surface2:#22252a;
-  --ink:#f3f4f6;
-  --soft:#a0a5ae;
-  --muted:#777e89;
-  --accent:#8bd8c1;
-  --accentDark:#173b32;
-  --border:#30343b;
+  --bg: #ffffff;
+  --sidebar: #f7f8f9;
+  --surface: #ffffff;
+  --surface-soft: #f5f6f7;
+  --border: #e8e9ec;
+  --text: #202124;
+  --muted: #777d86;
+  --accent: #202124;
+  --danger: #bd4545;
+  --radius: 15px;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
 
 body {
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Nunito,sans-serif;
-  line-height:1.65;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
 }
 
-button,textarea { font:inherit; }
-
-button:focus-visible,
-textarea:focus-visible {
-  outline:3px solid var(--accent);
-  outline-offset:3px;
-}
-
-main {
-  max-width:600px;
-  min-height:100vh;
-  margin:auto;
-  padding:26px 20px 45px;
-}
-
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:55px;
-}
-
-.brand {
-  font-size:1.9rem;
-  font-weight:900;
-  letter-spacing:-1.5px;
-}
-
-.brand span { color:var(--accent); }
-
-.top-actions {
-  display:flex;
-  gap:8px;
+button, textarea {
+  font: inherit;
 }
 
 button {
-  border:1px solid transparent;
-  border-radius:13px;
-  padding:12px 17px;
-  cursor:pointer;
-  font-weight:900;
-  transition:.2s;
+  cursor: pointer;
 }
 
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
+.app {
+  display: flex;
+  min-height: 100vh;
 }
 
-.nav-btn {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:var(--ink);
-  min-height:42px;
-  padding:8px 12px;
-  font-size:.8rem;
+/* SIDEBAR */
+
+.sidebar {
+  width: 265px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
 }
 
-.new-btn {
-  background:var(--accentDark);
-  color:var(--accent);
-  border-color:#315b4e;
+.brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  padding: 0 12px;
 }
 
-.tag {
-  color:var(--accent);
-  background:var(--accentDark);
-  padding:5px 12px;
-  border-radius:30px;
-  font-size:.7rem;
-  font-weight:900;
-  letter-spacing:1px;
+.brand span {
+  color: #777d86;
 }
 
-.eyebrow {
-  color:var(--accent);
-  font-size:.75rem;
-  font-weight:900;
-  letter-spacing:1.5px;
-  margin-bottom:12px;
+.new-chat {
+  margin-top: 35px;
+  width: 100%;
+  padding: 13px 15px;
+  background: #222426;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  text-align: left;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-h1 {
-  font-size:clamp(2.4rem,9vw,3.5rem);
-  line-height:1.12;
-  letter-spacing:-2px;
-  margin:0 0 18px;
-  font-weight:900;
+.new-chat:hover {
+  background: #383b3e;
 }
 
-h2 {
-  font-size:2rem;
-  line-height:1.2;
-  margin:0 0 12px;
+.sidebar-label {
+  margin: 32px 12px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #969ba3;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
-p { color:var(--soft); }
-
-.intro { margin-bottom:32px; }
-
-.emoji {
-  font-size:2rem;
-  margin-bottom:15px;
-}
-
-.label {
-  display:block;
-  font-weight:900;
-  margin-bottom:10px;
-}
-
-textarea {
-  width:100%;
-  min-height:165px;
-  resize:vertical;
-  border:1px solid var(--border);
-  border-radius:18px;
-  background:var(--surface);
-  color:var(--ink);
-  padding:18px;
-  font-size:1rem;
-  line-height:1.7;
-}
-
-textarea:focus { border-color:var(--accent); }
-
-textarea::placeholder { color:var(--muted); }
-
-.primary {
-  width:100%;
-  min-height:54px;
-  margin-top:15px;
-  background:var(--accent);
-  color:#10231e;
-  font-size:1rem;
-}
-
-.primary:hover { background:#a5e6d2; }
-
-.alt {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:var(--ink);
-}
-
-.card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:22px;
-  margin:22px 0;
-}
-
-.action-title {
-  font-weight:900;
-  margin-bottom:9px;
-}
-
-.note {
-  font-size:.77rem;
-  color:var(--muted);
-  margin-top:15px;
-}
-
-#msg,#stillMsg {
-  font-weight:800;
-  font-size:.9rem;
-}
-
-.history-panel {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:16px;
-  margin-top:-35px;
-  margin-bottom:35px;
-}
-
-.history-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  font-weight:900;
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
 }
 
 .history-item {
-  display:block;
-  width:100%;
-  text-align:left;
-  margin-top:9px;
-  background:var(--surface2);
-  color:var(--ink);
-  border:1px solid var(--border);
-  font-size:.87rem;
-  overflow-wrap:anywhere;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  text-align: left;
+  color: #51565e;
+  padding: 11px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.history-item small {
-  display:block;
-  color:var(--muted);
-  font-size:.72rem;
-  font-weight:500;
+.history-item:hover {
+  background: #eaecef;
 }
 
-.history-empty {
-  color:var(--muted);
-  font-size:.9rem;
+.history-item.active {
+  background: #e9ebee;
+  color: #202124;
+  font-weight: 700;
 }
 
-.history-clear {
-  color:var(--soft);
-  background:transparent;
-  padding:5px;
-  font-size:.75rem;
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 12px 0;
+  border-top: 1px solid var(--border);
 }
 
-#stone {
-  width:100%;
-  min-height:180px;
-  background:var(--surface2);
-  color:var(--accent);
-  border:1px solid var(--border);
-  font-size:1.1rem;
-  overflow-wrap:anywhere;
-  transition:.2s;
+.sidebar-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
-#circle {
-  width:185px;
-  height:185px;
-  margin:35px auto;
-  border-radius:50%;
-  background:#1d3832;
-  border:2px solid var(--accent);
-  box-shadow:0 0 0 12px rgba(139,216,193,.07);
-  transform:scale(.65);
-  transition:transform 4s ease-in-out;
+/* MAIN */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-#word {
-  text-align:center;
-  color:var(--accent);
-  font-weight:900;
+.topbar {
+  height: 68px;
+  padding: 0 35px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.actions {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-  margin-top:15px;
+.topbar-title {
+  font-weight: 700;
+  font-size: 14px;
 }
 
-.actions button { min-height:52px; }
-
-#help .card {
-  background:#33291c;
-  border-color:#665033;
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.help-call {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  min-height:52px;
-  background:var(--accentDark);
-  color:var(--accent);
-  border:1px solid #315b4e;
-  border-radius:13px;
-  text-decoration:none;
-  font-weight:900;
-  margin-top:12px;
+.text-button {
+  border: 1px solid var(--border);
+  background: white;
+  color: #555b63;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.text-button:hover {
+  background: var(--surface-soft);
+}
+
+.content {
+  width: min(100% - 40px, 720px);
+  margin: 0 auto;
+  padding: 90px 0 50px;
+  flex: 1;
+}
+
+.eyebrow {
+  color: #858b94;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(35px, 6vw, 52px);
+  letter-spacing: -2px;
+  line-height: 1.12;
+  margin: 18px 0 14px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 510px;
+  margin-bottom: 35px;
+}
+
+/* INPUT */
+
+.input-card {
+  background: white;
+  border: 1px solid #dedfe3;
+  border-radius: 17px;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.025);
+  transition: border-color .2s;
+}
+
+.input-card:focus-within {
+  border-color: #9ca1a9;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  color: var(--text);
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+textarea::placeholder {
+  color: #a4a8af;
+}
+
+.input-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.input-hint {
+  font-size: 11px;
+  color: #9298a0;
+}
+
+.primary-button {
+  background: #222426;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.primary-button:hover {
+  background: #3b3e41;
+}
+
+.primary-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.help-button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #eadede;
+  background: #fffafa;
+  color: #a34848;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.help-button:hover {
+  background: #fff1f1;
+}
+
+.privacy {
+  margin-top: 18px;
+  color: #999ea6;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* RESULTS */
+
+.result-card {
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 27px;
+  background: white;
+  margin-top: 25px;
+}
+
+.mode-label {
+  color: #777d86;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.result-card h2 {
+  font-size: 27px;
+  letter-spacing: -.8px;
+  margin: 14px 0;
+}
+
+.result-text {
+  color: #646a73;
+  line-height: 1.9;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.secondary-button {
+  background: white;
+  color: #454a51;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.secondary-button:hover {
+  background: var(--surface-soft);
+}
+
+.support-card {
+  background: #fffafa;
+  border-color: #eadede;
+}
+
+.support-card .mode-label {
+  color: #a34848;
+}
+
+.support-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  padding: 13px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #353a40;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* STATUS */
+
+.error-message {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
 }
 
 footer {
-  text-align:center;
-  margin-top:60px;
-  font-size:.78rem;
-  color:var(--muted);
+  padding: 20px;
+  text-align: center;
+  color: #a0a5ad;
+  font-size: 11px;
+  border-top: 1px solid var(--border);
 }
 
-[hidden] { display:none !important; }
+/* MOBILE */
 
-@media(max-width:380px) {
-  main { padding-left:15px; padding-right:15px; }
-  .brand { font-size:1.55rem; }
-  .nav-btn { padding:7px 9px; }
-  header { margin-bottom:40px; }
+.mobile-menu {
+  display: none;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation:none !important;
-    transition:none !important;
+.mobile-overlay {
+  display: none;
+}
+
+@media(max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    z-index: 20;
+    left: -280px;
+    top: 0;
+    height: 100dvh;
+    transition: left .2s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,.05);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mobile-overlay.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.25);
+    z-index: 19;
+  }
+
+  .mobile-menu {
+    display: inline-block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    margin-right: 10px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .content {
+    padding-top: 55px;
+  }
+
+  .topbar-title {
+    flex: 1;
+  }
+}
+
+@media(max-width: 420px) {
+  .topbar-right .text-button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .content {
+    width: calc(100% - 28px);
+  }
+
+  .result-card {
+    padding: 20px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
 </head>
 
 <body>
-<main>
 
-<header>
-  <div class="brand">NEXT<span>.</span></div>
-  <nav class="top-actions" aria-label="Chat controls">
-    <button class="nav-btn" id="historyBtn" aria-expanded="false">
-      History
+<div class="app">
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">NEXT<span>.</span></div>
+
+    <button class="new-chat" id="newChatBtn">
+      <span>＋</span> New Chat
     </button>
-    <button class="nav-btn new-btn" id="newChatBtn">
-      + New chat
-    </button>
-  </nav>
-</header>
 
-<section id="historyPanel" class="history-panel" hidden>
-  <div class="history-heading">
-    <span>Recent conversations</span>
-    <button class="history-clear" id="clearHistory">Clear all</button>
-  </div>
-  <div id="historyList"></div>
-</section>
+    <div class="sidebar-label">Recent conversations</div>
 
-<section id="home">
-  <div class="emoji">✦</div>
-  <div class="intro">
-    <div class="eyebrow">A fresh start, one step at a time</div>
-    <h1>You don't have to figure it all out.</h1>
-    <p>Whatever is on your mind, start here. Share a little, and let's find a helpful next step together.</p>
-  </div>
-
-  <label class="label" for="t">What's on your mind?</label>
-
-  <textarea id="t" maxlength="1500"
-    placeholder="You can write freely. What's bothering you?"></textarea>
-
-  <button class="primary" id="go">
-    Find my next step →
-  </button>
-
-  <p class="note">
-    Your message is sent to an AI service for processing.
-    Avoid sharing names or private information. This app does not intentionally save your messages permanently.
-  </p>
-
-  <p id="msg" role="status" aria-live="polite"></p>
-</section>
-
-<section id="step" hidden>
-  <div class="emoji">🌱</div>
-  <div class="eyebrow">One thing at a time</div>
-  <h2>One small step.</h2>
-  <p>You don't need to solve everything today.</p>
-
-  <div class="card">
-    <div class="action-title">Try this:</div>
-    <p id="stepText"></p>
-  </div>
-
-  <p>Just focus on this one thing. The rest can wait.</p>
-</section>
-
-<section id="smash" hidden>
-  <div class="emoji">🪨</div>
-  <div class="eyebrow">Take a pause</div>
-  <h2>Let this moment pass.</h2>
-  <p>Take a moment away from what is bothering you.</p>
-
-  <button id="stone" aria-label="Tap the visual stone five times"></button>
-  <p id="smashText" role="status" aria-live="polite">
-    Tap the stone 5 times.
-  </p>
-</section>
-
-<section id="calm" hidden>
-  <div class="emoji">🌿</div>
-  <div class="eyebrow">Take your time</div>
-  <h2>Slow down.</h2>
-  <p>Follow the circle if comfortable. Breathe gently. You can stop whenever you want.</p>
-
-  <div id="circle" role="img" aria-label="Breathing circle"></div>
-  <p id="word" aria-live="polite">Get comfortable.</p>
-
-  <button class="alt primary" id="snd">Play calm sound</button>
-</section>
-
-<section id="help" hidden>
-  <div class="emoji">💚</div>
-  <div class="eyebrow">You deserve support</div>
-  <h2>You don't have to handle this alone.</h2>
-
-  <div class="card">
-    <p>Please reach out to a trusted person now. In India, Tele-MANAS provides free mental health support. If you are in immediate danger, call 112.</p>
-  </div>
-
-  <a class="help-call" href="tel:14416">Call Tele-MANAS 14416</a>
-  <a class="help-call" href="tel:112">Call Emergency 112</a>
-</section>
-
-<section id="after" hidden>
-  <div style="margin-top:30px">
-    <p>Would you like to try something different?</p>
-
-    <div class="actions">
-      <button class="alt" data-m="step">🌱 Small step</button>
-      <button class="alt" data-m="smash">🪨 Let go</button>
-      <button class="alt" data-m="calm">🌿 Breathe</button>
-      <button id="back">I'm done</button>
+    <div class="history-list" id="historyList">
+      <div class="sidebar-note">Your conversations will appear here.</div>
     </div>
 
-    <p id="stillMsg" role="status" aria-live="polite"></p>
-    <button class="alt primary" id="still">I still need support</button>
-  </div>
-</section>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        NEXT — One step at a time.<br>
+        Temporary history only.
+      </div>
+    </div>
+  </aside>
 
-<footer>NEXT · A little progress is still progress.</footer>
+  <main class="main">
 
-</main>
+    <div class="topbar">
+      <div style="display:flex;align-items:center">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">A clearer next step</div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="text-button" id="historyBtn">History</button>
+        <button class="text-button" id="topNewChatBtn">+ New Chat</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <section id="homeSection">
+        <div class="eyebrow">Your space</div>
+
+        <h1>What's on<br>your mind?</h1>
+
+        <p class="subtitle">
+          Write what's happening. NEXT will try to understand
+          what you need and suggest a small next step.
+          You can write naturally.
+        </p>
+
+        <div class="input-card">
+          <textarea
+            id="message"
+            maxlength="1500"
+            placeholder="Start writing here..."
+            aria-label="Your message"
+          ></textarea>
+
+          <div class="input-footer">
+            <span class="input-hint">Take your time. No rush.</span>
+            <button class="primary-button" id="sendBtn">
+              Continue →
+            </button>
+          </div>
+        </div>
+
+        <button class="help-button" id="helpBtn">
+          I need help now
+        </button>
+
+        <p class="privacy">
+          Your message is sent to an AI service to generate a response.
+          Avoid sharing names or private information.
+          This app does not intentionally save your message.
+        </p>
+
+        <div class="error-message" id="errorMessage" role="alert" hidden></div>
+      </section>
+
+      <section id="resultSection" hidden>
+        <div class="eyebrow">NEXT response</div>
+
+        <div class="result-card">
+          <div class="mode-label" id="modeLabel"></div>
+          <h2 id="resultTitle"></h2>
+          <p class="result-text" id="resultText"></p>
+
+          <div class="result-actions">
+            <button class="primary-button" id="continueBtn">
+              Continue
+            </button>
+            <button class="secondary-button" id="resultNewBtn">
+              New Chat
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="helpSection" hidden>
+        <div class="eyebrow">Human support</div>
+
+        <div class="result-card support-card">
+          <div class="mode-label">You deserve support</div>
+
+          <h2>You don't have to handle everything alone.</h2>
+
+          <p class="result-text">
+            If you feel unsafe or someone may be in danger,
+            contact a trusted adult or someone who can help you
+            in person.
+
+            If there is immediate danger in India, call 112.
+          </p>
+
+          <a class="support-link" href="tel:112">
+            Emergency services — 112
+          </a>
+
+          <a class="support-link" href="tel:14416">
+            Tele-MANAS — 14416
+          </a>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="helpBackBtn">
+              Back to NEXT
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      NEXT — One step at a time.
+    </footer>
+
+  </main>
+
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
 
-const DANGER =
-/suicid|kill (myself|me)|end (my life|it all)|want to die|wanna die|hurt(ing)? myself|self.?harm|cut(ting)? myself|no reason to live|don'?t want to live|better off without me|saaga|sethu|தற்கொலை|சாக/i;
+const homeSection = $("homeSection");
+const resultSection = $("resultSection");
+const helpSection = $("helpSection");
 
-let text = "";
-let step = "";
+const messageInput = $("message");
+const sendBtn = $("sendBtn");
+const errorMessage = $("errorMessage");
+
 let busy = false;
-let timer = null;
-let hits = 0;
-let audioContext = null;
+let history = [];
+let activeHistory = -1;
 
-// Temporary memory only. Nothing is stored in localStorage.
-let chatHistory = [];
-let currentChatId = null;
-
-function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,7);
-}
-
-function quiet() {
-  if (audioContext) {
-    audioContext.close().catch(() => {});
-    audioContext = null;
+const MODES = {
+  step: {
+    label: "ACTION",
+    title: "Let's take one small step."
+  },
+  smash: {
+    label: "RELEASE",
+    title: "Let's make space for that frustration."
+  },
+  calm: {
+    label: "CALM",
+    title: "Take a moment."
+  },
+  help: {
+    label: "SUPPORT",
+    title: "Let's find human support."
+  },
+  clarify: {
+    label: "CLARIFY",
+    title: "Let's understand a little more."
   }
-  $("snd").textContent = "Play calm sound";
+};
+
+function show(section) {
+  homeSection.hidden = section !== "home";
+  resultSection.hidden = section !== "result";
+  helpSection.hidden = section !== "help";
+
+  closeSidebar();
 }
 
-function stopBreathing() {
-  clearInterval(timer);
-  timer = null;
+function closeSidebar() {
+  $("sidebar").classList.remove("open");
+  $("mobileOverlay").classList.remove("open");
 }
 
-function show(mode) {
-  stopBreathing();
-  quiet();
+function newChat() {
+  messageInput.value = "";
+  errorMessage.hidden = true;
+  errorMessage.textContent = "";
+  activeHistory = -1;
 
-  $("stillMsg").textContent = "";
+  show("home");
+  renderHistory();
 
-  ["home","step","smash","calm","help"].forEach(id => {
-    $(id).hidden = id !== mode;
+  messageInput.focus();
+}
+
+function showHelp() {
+  show("help");
+}
+
+function displayResult(data, originalText) {
+  const info = MODES[data.mode];
+
+  if (!info) {
+    throw new Error("Unknown response mode.");
+  }
+
+  $("modeLabel").textContent = info.label;
+  $("resultTitle").textContent = info.title;
+  $("resultText").textContent = data.step;
+
+  history.unshift({
+    text: originalText,
+    mode: data.mode,
+    step: data.step
   });
 
-  $("after").hidden = mode === "home" || mode === "help";
+  history = history.slice(0, 20);
+  activeHistory = 0;
 
-  if (mode === "step") {
-    $("stepText").textContent = step ||
-      "Write the problem as one line. Then choose one small thing you can do.";
-  }
-
-  if (mode === "smash") {
-    hits = 0;
-    $("stone").textContent = "Let this moment pass";
-    $("stone").disabled = false;
-    $("stone").style.opacity = "1";
-    $("smashText").textContent = "Tap the stone 5 times.";
-  }
-
-  if (mode === "calm") {
-    let inhale = false;
-
-    $("circle").style.transform = "scale(.65)";
-    $("word").textContent = "Get comfortable.";
-
-    timer = setInterval(() => {
-      inhale = !inhale;
-      $("circle").style.transform =
-        inhale ? "scale(1)" : "scale(.65)";
-      $("word").textContent =
-        inhale ? "Breathe in gently" : "Breathe out slowly";
-    }, 4000);
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function guess(t) {
-  if (/panic|anxious|relax|tired|sleep|scared|stress|overthink|heart/i.test(t))
-    return "calm";
-
-  if (/angry|insult|hate|shout|scold|fight|cheat|unfair|annoy|kovam/i.test(t))
-    return "smash";
-
-  return "step";
-}
-
-// HISTORY
-
-function saveHistory(userText,mode,stepText) {
-  if (mode === "help") return;
-
-  const existing = chatHistory.find(
-    item => item.id === currentChatId
-  );
-
-  if (existing) {
-    existing.text = userText;
-    existing.mode = mode;
-    existing.step = stepText || "";
-    existing.time = new Date().toLocaleTimeString([],{
-      hour:"2-digit",
-      minute:"2-digit"
-    });
-  } else {
-    const item = {
-      id:makeId(),
-      text:userText,
-      mode:mode,
-      step:stepText || "",
-      time:new Date().toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit"
-      })
-    };
-
-    chatHistory.unshift(item);
-    currentChatId = item.id;
-  }
-
-  chatHistory = chatHistory.slice(0,20);
   renderHistory();
+  show("result");
+}
+
+async function sendMessage() {
+  const text = messageInput.value.trim();
+
+  errorMessage.hidden = true;
+  errorMessage.textContent = "";
+
+  if (!text) {
+    errorMessage.textContent = "Please write something first.";
+    errorMessage.hidden = false;
+    return;
+  }
+
+  if (busy) return;
+
+  busy = true;
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Thinking...";
+
+  try {
+    const response = await fetch("/api/sort", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ text })
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        data?.error || "NEXT is temporarily unavailable."
+      );
+    }
+
+    if (
+      !data ||
+      !MODES[data.mode] ||
+      typeof data.step !== "string" ||
+      !data.step.trim()
+    ) {
+      throw new Error("NEXT received an invalid response.");
+    }
+
+    displayResult(data, text);
+
+  } catch (error) {
+    errorMessage.textContent =
+      error.message ||
+      "NEXT could not respond. Please try again.";
+
+    errorMessage.hidden = false;
+
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Continue →";
+  }
 }
 
 function renderHistory() {
   const list = $("historyList");
   list.replaceChildren();
 
-  if (!chatHistory.length) {
-    const empty = document.createElement("p");
-    empty.className = "history-empty";
-    empty.textContent = "No conversations yet. Start a new chat!";
+  if (history.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "sidebar-note";
+    empty.textContent = "No conversations yet.";
     list.appendChild(empty);
     return;
   }
 
-  chatHistory.forEach(chat => {
+  history.forEach((item, index) => {
     const button = document.createElement("button");
     button.className = "history-item";
 
-    const title = document.createElement("span");
-    title.textContent =
-      chat.text.slice(0,65) +
-      (chat.text.length > 65 ? "..." : "");
+    if (index === activeHistory) {
+      button.classList.add("active");
+    }
 
-    const time = document.createElement("small");
-    time.textContent =
-      chat.time + " · " + chat.mode;
+    button.textContent = item.text.length > 45
+      ? item.text.slice(0, 45) + "..."
+      : item.text;
 
-    button.append(title,time);
+    button.addEventListener("click", () => {
+      activeHistory = index;
 
-    button.onclick = () => {
-      currentChatId = chat.id;
-      text = chat.text;
-      step = chat.step;
+      messageInput.value = item.text;
 
-      $("t").value = chat.text;
-      $("historyPanel").hidden = true;
-      $("historyBtn").setAttribute("aria-expanded","false");
+      $("modeLabel").textContent = MODES[item.mode].label;
+      $("resultTitle").textContent = MODES[item.mode].title;
+      $("resultText").textContent = item.step;
 
-      show(chat.mode);
-    };
+      renderHistory();
+      show("result");
+    });
 
     list.appendChild(button);
   });
 }
 
-$("historyBtn").onclick = () => {
-  const panel = $("historyPanel");
-  panel.hidden = !panel.hidden;
-
-  $("historyBtn").setAttribute(
-    "aria-expanded",
-    String(!panel.hidden)
-  );
-
-  if (!panel.hidden) renderHistory();
-};
-
-$("clearHistory").onclick = () => {
-  chatHistory = [];
-  currentChatId = null;
+function openHistory() {
   renderHistory();
-};
 
-$("newChatBtn").onclick = () => {
-  text = "";
-  step = "";
-  currentChatId = null;
+  $("sidebar").classList.add("open");
+  $("mobileOverlay").classList.add("open");
+}
 
-  $("t").value = "";
-  $("msg").textContent = "";
-  $("historyPanel").hidden = true;
-  $("historyBtn").setAttribute("aria-expanded","false");
+/* EVENTS */
 
-  show("home");
-};
+sendBtn.addEventListener("click", sendMessage);
 
-// AI REQUEST
-
-$("go").onclick = async () => {
-  if (busy) return;
-
-  text = $("t").value.trim();
-  step = "";
-
-  if (!text) {
-    $("msg").textContent = "Write something first, even one line.";
-    $("t").focus();
-    return;
+messageInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
   }
-
-  if (DANGER.test(text)) {
-    show("help");
-    return;
-  }
-
-  busy = true;
-  $("go").disabled = true;
-  $("msg").textContent = "Finding a helpful next step...";
-
-  let mode = guess(text);
-
-  try {
-    const res = await fetch("/api/sort",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({text}),
-      signal:AbortSignal.timeout(12000)
-    });
-
-    if (!res.ok) throw new Error("API unavailable");
-
-    const result = await res.json();
-
-    if (result.mode === "help") {
-      mode = "help";
-    } else if (
-      ["step","smash","calm"].includes(result.mode)
-    ) {
-      mode = result.mode;
-    }
-
-    if (typeof result.step === "string") {
-      step = result.step.slice(0,250);
-    }
-
-  } catch (error) {
-    mode = guess(text);
-  } finally {
-    busy = false;
-    $("go").disabled = false;
-    $("msg").textContent = "";
-  }
-
-  if (mode !== "help") {
-    saveHistory(text,mode,step);
-  }
-
-  show(mode);
-};
-
-// STONE
-
-$("stone").onclick = () => {
-  if (hits >= 5) return;
-
-  hits++;
-
-  $("stone").style.transform =
-    `scale(${1-hits*.08})`;
-
-  if (hits >= 5) {
-    $("stone").disabled = true;
-    $("smashText").textContent =
-      "Pause here. You can let this moment pass.";
-  } else {
-    $("smashText").textContent =
-      `${5-hits} more taps.`;
-  }
-};
-
-// CALM SOUND
-
-$("snd").onclick = () => {
-  if (audioContext) {
-    quiet();
-    return;
-  }
-
-  const Audio = window.AudioContext ||
-    window.webkitAudioContext;
-
-  if (!Audio) {
-    $("word").textContent = "Audio is not available in this browser.";
-    return;
-  }
-
-  try {
-    audioContext = new Audio();
-
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
-
-    const gain = audioContext.createGain();
-    gain.gain.value = .025;
-    gain.connect(audioContext.destination);
-
-    [174,261,348].forEach(frequency => {
-      const oscillator = audioContext.createOscillator();
-      oscillator.frequency.value = frequency;
-      oscillator.connect(gain);
-      oscillator.start();
-    });
-
-    $("snd").textContent = "Stop sound";
-
-  } catch (error) {
-    quiet();
-  }
-};
-
-// OTHER ACTIONS
-
-document.querySelectorAll("[data-m]").forEach(button => {
-  button.onclick = () => show(button.dataset.m);
 });
 
-$("still").onclick = () => {
-  show("calm");
-  $("stillMsg").textContent =
-    "You can also talk to someone you trust or contact Tele-MANAS at 14416.";
-};
+$("newChatBtn").addEventListener("click", newChat);
+$("topNewChatBtn").addEventListener("click", newChat);
+$("resultNewBtn").addEventListener("click", newChat);
+$("continueBtn").addEventListener("click", newChat);
 
-$("back").onclick = () => {
-  $("t").value = "";
-  text = "";
-  step = "";
-  currentChatId = null;
-  show("home");
-};
+$("helpBtn").addEventListener("click", showHelp);
+$("helpBackBtn").addEventListener("click", newChat);
 
-renderHistory();
+$("historyBtn").addEventListener("click", openHistory);
+
+$("menuBtn").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+  $("mobileOverlay").classList.toggle("open");
+});
+
+$("mobileOverlay").addEventListener("click", closeSidebar);
+
+show("home");
 </script>
 
 </body>
