@@ -6,28 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>NEXT — Your AI Space</title>
-<meta name="theme-color" content="#eaf7ef">
-<meta name="description" content="A calm space to unload worries and find one small next step.">
+<meta name="theme-color" content="#101113">
+<meta name="description" content="A calm space to share what's on your mind and find a helpful next step.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  color-scheme: light;
-  --bg: #eaf7ef;
-  --card: #ffffff;
-  --ink: #183b2c;
-  --soft: #668071;
-  --green: #26845b;
-  --green-dark: #176541;
-  --mint: #d6f1df;
-  --yellow: #f6d875;
-  --border: #dcece1;
-  --shadow: 0 8px 30px rgba(36, 91, 61, .07);
+  color-scheme: dark;
+  --bg: #101113;
+  --surface: #191b1f;
+  --surface-2: #202328;
+  --ink: #f3f4f6;
+  --soft: #a0a5ae;
+  --muted: #777e89;
+  --accent: #8bd8c1;
+  --accent-dark: #173b32;
+  --border: #30343b;
+  --danger-bg: #33291c;
+  --danger-border: #665033;
+  --shadow: 0 12px 36px rgba(0,0,0,.18);
 }
 
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -36,7 +41,7 @@ body {
   color: var(--ink);
   font-family: Nunito, system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 button, textarea { font: inherit; }
@@ -44,62 +49,74 @@ button, textarea { font: inherit; }
 button:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 3px solid #d5a900;
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
 main {
   width: 100%;
-  max-width: 520px;
+  max-width: 580px;
   min-height: 100vh;
   margin: auto;
-  padding: max(26px, env(safe-area-inset-top))
-           20px
-           max(30px, env(safe-area-inset-bottom));
+  padding:
+    max(26px, env(safe-area-inset-top))
+    22px
+    max(36px, env(safe-area-inset-bottom));
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 45px;
+  margin-bottom: 64px;
 }
 
 .brand {
-  font-size: 1.65rem;
+  font-size: 1.8rem;
   font-weight: 900;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
 }
 
-.brand span { color: var(--green); }
+.brand span { color: var(--accent); }
 
 .tag {
-  background: var(--mint);
-  color: var(--green-dark);
-  padding: 6px 12px;
+  color: var(--accent);
+  background: var(--accent-dark);
+  padding: 6px 13px;
   border-radius: 30px;
-  font-size: .75rem;
-  font-weight: 800;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .8px;
 }
 
-section { animation: appear .35s ease; }
+section { animation: appear .3s ease; }
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+.eyebrow {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
 h1 {
-  font-size: clamp(2rem, 8vw, 2.8rem);
-  line-height: 1.13;
-  letter-spacing: -1.5px;
-  margin: 0 0 14px;
+  font-size: clamp(2.4rem, 9vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 0 0 18px;
   font-weight: 900;
 }
 
 h2 {
-  font-size: 1.8rem;
+  font-size: 2rem;
   line-height: 1.2;
+  letter-spacing: -.8px;
   margin: 0 0 12px;
   font-weight: 900;
 }
@@ -109,53 +126,59 @@ p {
   margin: 0 0 18px;
 }
 
-.intro { margin-bottom: 28px; }
+.intro { margin-bottom: 34px; }
 
 .emoji {
-  font-size: 2rem;
-  margin-bottom: 16px;
+  font-size: 2.1rem;
+  margin-bottom: 18px;
 }
 
 .label {
   display: block;
-  font-weight: 800;
-  margin-bottom: 10px;
+  font-weight: 900;
+  margin-bottom: 11px;
 }
 
 textarea {
   display: block;
   width: 100%;
-  min-height: 155px;
+  min-height: 170px;
   resize: vertical;
-  border: 2px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--surface);
   color: var(--ink);
-  padding: 18px;
+  padding: 19px;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   box-shadow: var(--shadow);
+  transition: border-color .2s;
 }
 
-textarea::placeholder { color: #94aa9b; }
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+textarea::placeholder { color: var(--muted); }
 
 button, a.btn {
-  min-height: 52px;
-  border: 0;
-  border-radius: 16px;
-  padding: 13px 21px;
-  background: var(--green);
-  color: white;
+  min-height: 54px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 13px 20px;
+  background: var(--accent);
+  color: #10231e;
   font-weight: 900;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform .15s, background .15s;
+  transition: transform .15s, background .15s, border-color .15s;
 }
 
-button:active { transform: scale(.97); }
+button:active { transform: scale(.98); }
 
 button:disabled {
   opacity: .55;
@@ -165,27 +188,34 @@ button:disabled {
 .primary {
   width: 100%;
   margin-top: 16px;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
 }
 
-.primary:hover { background: var(--green-dark); }
+.primary:hover { background: #a5e6d2; }
 
 .alt {
-  background: var(--mint);
-  color: var(--green-dark);
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.alt:hover {
+  border-color: var(--accent);
 }
 
 .note {
-  font-size: .8rem;
-  margin-top: 16px;
+  font-size: .78rem;
+  line-height: 1.6;
+  margin-top: 17px;
+  color: var(--muted);
 }
 
 .card {
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 23px;
-  padding: 22px;
-  margin: 22px 0;
+  border-radius: 20px;
+  padding: 23px;
+  margin: 24px 0;
   box-shadow: var(--shadow);
 }
 
@@ -203,48 +233,49 @@ button:disabled {
 #stone {
   display: block;
   width: 100%;
-  min-height: 210px;
-  border-radius: 45% 55% 50% 50%;
-  background: var(--yellow);
-  color: #4d3c09;
+  min-height: 190px;
+  border-radius: 25px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
   padding: 25px;
   overflow-wrap: anywhere;
   font-size: 1.1rem;
-  box-shadow: 0 12px 24px rgba(145, 113, 25, .13);
+  box-shadow: var(--shadow);
   transition: transform .2s, opacity .3s;
 }
 
 #circle {
   width: 190px;
   height: 190px;
-  margin: 35px auto;
+  margin: 38px auto;
   border-radius: 50%;
-  background: var(--mint);
-  border: 9px solid #b8e4c8;
-  box-shadow: 0 0 0 14px rgba(184, 228, 200, .2);
+  background: #1d3832;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 12px rgba(139,216,193,.07);
   transform: scale(.65);
   transition: transform 4s ease-in-out;
 }
 
 #word {
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 900;
-  color: var(--green-dark);
+  color: var(--accent);
 }
 
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .actions button { width: 100%; }
 
 #help .card {
-  border-color: #f0d6a0;
-  background: #fffaf0;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
 }
 
 .help-call {
@@ -259,16 +290,16 @@ button:disabled {
 
 footer {
   text-align: center;
-  margin-top: 55px;
+  margin-top: 65px;
   font-size: .78rem;
-  color: var(--soft);
+  color: var(--muted);
 }
 
 [hidden] { display: none !important; }
 
 @media(max-width: 380px) {
   main { padding-left: 16px; padding-right: 16px; }
-  header { margin-bottom: 35px; }
+  header { margin-bottom: 45px; }
   #circle { width: 165px; height: 165px; }
 }
 
@@ -291,20 +322,21 @@ footer {
 </header>
 
 <section id="home">
-  <div class="emoji">🌿</div>
+  <div class="emoji">✦</div>
 
   <div class="intro">
-    <h1>Let it out.<br>Take one step.</h1>
-    <p>You don't have to figure everything out right now. Start by telling us what's bothering you.</p>
+    <div class="eyebrow">A fresh start, one step at a time</div>
+    <h1>You don't have to figure it all out.</h1>
+    <p>Whatever is on your mind, start here. Share a little, and let's find a helpful next step together.</p>
   </div>
 
   <label class="label" for="t">What's on your mind?</label>
 
   <textarea id="t" maxlength="1500"
-    placeholder="Write whatever is bothering you..."
+    placeholder="You can write freely. What's bothering you?"
     aria-label="What is bothering you"></textarea>
 
-  <button class="primary" id="go">Help me →</button>
+  <button class="primary" id="go">Find my next step <span aria-hidden="true">&nbsp;→</span></button>
 
   <p class="note">
     Your text may be sent to an AI service to choose support.
@@ -316,7 +348,8 @@ footer {
 
 <section id="step" hidden>
   <div class="emoji">🌱</div>
-  <h2>One small step</h2>
+  <div class="eyebrow">One thing at a time</div>
+  <h2>One small step.</h2>
   <p>You don't need to solve everything today.</p>
 
   <div class="card">
@@ -329,7 +362,8 @@ footer {
 
 <section id="smash" hidden>
   <div class="emoji">🪨</div>
-  <h2>Let it go</h2>
+  <div class="eyebrow">Take a pause</div>
+  <h2>Let this moment pass.</h2>
   <p>You can pause and take a moment away from what is bothering you.</p>
 
   <button id="stone" aria-label="Tap the stone five times"></button>
@@ -341,10 +375,11 @@ footer {
 
 <section id="calm" hidden>
   <div class="emoji">🌿</div>
+  <div class="eyebrow">Take your time</div>
   <h2>Slow down.</h2>
-  <p>Follow the circle. Breathe in as it grows, and breathe out as it shrinks. Keep it comfortable.</p>
+  <p>Follow the circle if it feels comfortable. Breathe gently. You can stop whenever you want.</p>
 
-  <div id="circle"></div>
+  <div id="circle" role="img" aria-label="A slowly expanding and shrinking breathing circle"></div>
   <p id="word" aria-live="polite">Get comfortable.</p>
 
   <button class="alt primary" id="snd">Play calm sound</button>
@@ -352,6 +387,7 @@ footer {
 
 <section id="help" hidden>
   <div class="emoji">💚</div>
+  <div class="eyebrow">You deserve support</div>
   <h2>You don't have to handle this alone.</h2>
 
   <div class="card">
@@ -364,11 +400,11 @@ footer {
 
 <div id="after" hidden>
   <div style="margin-top:30px">
-    <p>Want to try something different?</p>
+    <p>Would you like to try something different?</p>
 
     <div class="actions">
       <button class="alt" data-m="step">🌱 Small step</button>
-      <button class="alt" data-m="smash">🪨 Smash</button>
+      <button class="alt" data-m="smash">🪨 Let go</button>
       <button class="alt" data-m="calm">🌿 Breathe</button>
       <button id="back">I'm done</button>
     </div>
@@ -379,7 +415,7 @@ footer {
 </div>
 
 <footer>
-  Made for moments when life feels heavy.
+  NEXT · A little progress is still progress.
 </footer>
 
 </main>
@@ -476,6 +512,7 @@ $("go").onclick = async () => {
 
   if (!text) {
     $("msg").textContent = "Write something first, even one line.";
+    $("t").focus();
     return;
   }
 
