@@ -1,313 +1,338 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101113">
+<meta name="description" content="NEXT — Your AI Space">
 
 <title>NEXT — Your AI Space</title>
-<meta name="theme-color" content="#101113">
-<meta name="description" content="A calm space to share what's on your mind and find a helpful next step.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   color-scheme: dark;
-  --bg: #101113;
-  --surface: #191b1f;
-  --surface-2: #202328;
-  --ink: #f3f4f6;
-  --soft: #a0a5ae;
-  --muted: #777e89;
-  --accent: #8bd8c1;
-  --accent-dark: #173b32;
-  --border: #30343b;
-  --danger-bg: #33291c;
-  --danger-border: #665033;
-  --shadow: 0 12px 36px rgba(0,0,0,.18);
+  --bg:#101113;
+  --surface:#191b1f;
+  --surface2:#22252a;
+  --ink:#f3f4f6;
+  --soft:#a0a5ae;
+  --muted:#777e89;
+  --accent:#8bd8c1;
+  --accentDark:#173b32;
+  --border:#30343b;
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Nunito, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Nunito,sans-serif;
+  line-height:1.65;
 }
 
-button, textarea { font: inherit; }
+button,textarea { font:inherit; }
 
 button:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
+textarea:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
 }
 
 main {
-  width: 100%;
-  max-width: 580px;
-  min-height: 100vh;
-  margin: auto;
-  padding:
-    max(26px, env(safe-area-inset-top))
-    22px
-    max(36px, env(safe-area-inset-bottom));
+  max-width:600px;
+  min-height:100vh;
+  margin:auto;
+  padding:26px 20px 45px;
 }
 
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:55px;
 }
 
 .brand {
-  font-size: 1.8rem;
-  font-weight: 900;
-  letter-spacing: -1.5px;
+  font-size:1.9rem;
+  font-weight:900;
+  letter-spacing:-1.5px;
 }
 
-.brand span { color: var(--accent); }
+.brand span { color:var(--accent); }
+
+.top-actions {
+  display:flex;
+  gap:8px;
+}
+
+button {
+  border:1px solid transparent;
+  border-radius:13px;
+  padding:12px 17px;
+  cursor:pointer;
+  font-weight:900;
+  transition:.2s;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.nav-btn {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--ink);
+  min-height:42px;
+  padding:8px 12px;
+  font-size:.8rem;
+}
+
+.new-btn {
+  background:var(--accentDark);
+  color:var(--accent);
+  border-color:#315b4e;
+}
 
 .tag {
-  color: var(--accent);
-  background: var(--accent-dark);
-  padding: 6px 13px;
-  border-radius: 30px;
-  font-size: .72rem;
-  font-weight: 900;
-  letter-spacing: .8px;
-}
-
-section { animation: appear .3s ease; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  color:var(--accent);
+  background:var(--accentDark);
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:.7rem;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-size: .75rem;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  color:var(--accent);
+  font-size:.75rem;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
 }
 
 h1 {
-  font-size: clamp(2.4rem, 9vw, 3.5rem);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  margin: 0 0 18px;
-  font-weight: 900;
+  font-size:clamp(2.4rem,9vw,3.5rem);
+  line-height:1.12;
+  letter-spacing:-2px;
+  margin:0 0 18px;
+  font-weight:900;
 }
 
 h2 {
-  font-size: 2rem;
-  line-height: 1.2;
-  letter-spacing: -.8px;
-  margin: 0 0 12px;
-  font-weight: 900;
+  font-size:2rem;
+  line-height:1.2;
+  margin:0 0 12px;
 }
 
-p {
-  color: var(--soft);
-  margin: 0 0 18px;
-}
+p { color:var(--soft); }
 
-.intro { margin-bottom: 34px; }
+.intro { margin-bottom:32px; }
 
 .emoji {
-  font-size: 2.1rem;
-  margin-bottom: 18px;
+  font-size:2rem;
+  margin-bottom:15px;
 }
 
 .label {
-  display: block;
-  font-weight: 900;
-  margin-bottom: 11px;
+  display:block;
+  font-weight:900;
+  margin-bottom:10px;
 }
 
 textarea {
-  display: block;
-  width: 100%;
-  min-height: 170px;
-  resize: vertical;
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  background: var(--surface);
-  color: var(--ink);
-  padding: 19px;
-  font-size: 1rem;
-  line-height: 1.7;
-  box-shadow: var(--shadow);
-  transition: border-color .2s;
+  width:100%;
+  min-height:165px;
+  resize:vertical;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+  color:var(--ink);
+  padding:18px;
+  font-size:1rem;
+  line-height:1.7;
 }
 
-textarea:focus {
-  border-color: var(--accent);
-  outline: none;
-}
+textarea:focus { border-color:var(--accent); }
 
-textarea::placeholder { color: var(--muted); }
-
-button, a.btn {
-  min-height: 54px;
-  border: 1px solid transparent;
-  border-radius: 15px;
-  padding: 13px 20px;
-  background: var(--accent);
-  color: #10231e;
-  font-weight: 900;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform .15s, background .15s, border-color .15s;
-}
-
-button:active { transform: scale(.98); }
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
+textarea::placeholder { color:var(--muted); }
 
 .primary {
-  width: 100%;
-  margin-top: 16px;
-  font-size: 1.04rem;
+  width:100%;
+  min-height:54px;
+  margin-top:15px;
+  background:var(--accent);
+  color:#10231e;
+  font-size:1rem;
 }
 
-.primary:hover { background: #a5e6d2; }
+.primary:hover { background:#a5e6d2; }
 
 .alt {
-  background: var(--surface-2);
-  border-color: var(--border);
-  color: var(--ink);
-}
-
-.alt:hover {
-  border-color: var(--accent);
-}
-
-.note {
-  font-size: .78rem;
-  line-height: 1.6;
-  margin-top: 17px;
-  color: var(--muted);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--ink);
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 23px;
-  margin: 24px 0;
-  box-shadow: var(--shadow);
-}
-
-.card p {
-  color: var(--ink);
-  margin: 0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:22px;
+  margin:22px 0;
 }
 
 .action-title {
-  font-size: 1.05rem;
-  font-weight: 900;
-  margin-bottom: 10px;
+  font-weight:900;
+  margin-bottom:9px;
+}
+
+.note {
+  font-size:.77rem;
+  color:var(--muted);
+  margin-top:15px;
+}
+
+#msg,#stillMsg {
+  font-weight:800;
+  font-size:.9rem;
+}
+
+.history-panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin-top:-35px;
+  margin-bottom:35px;
+}
+
+.history-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+}
+
+.history-item {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-top:9px;
+  background:var(--surface2);
+  color:var(--ink);
+  border:1px solid var(--border);
+  font-size:.87rem;
+  overflow-wrap:anywhere;
+}
+
+.history-item small {
+  display:block;
+  color:var(--muted);
+  font-size:.72rem;
+  font-weight:500;
+}
+
+.history-empty {
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.history-clear {
+  color:var(--soft);
+  background:transparent;
+  padding:5px;
+  font-size:.75rem;
 }
 
 #stone {
-  display: block;
-  width: 100%;
-  min-height: 190px;
-  border-radius: 25px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--accent);
-  padding: 25px;
-  overflow-wrap: anywhere;
-  font-size: 1.1rem;
-  box-shadow: var(--shadow);
-  transition: transform .2s, opacity .3s;
+  width:100%;
+  min-height:180px;
+  background:var(--surface2);
+  color:var(--accent);
+  border:1px solid var(--border);
+  font-size:1.1rem;
+  overflow-wrap:anywhere;
+  transition:.2s;
 }
 
 #circle {
-  width: 190px;
-  height: 190px;
-  margin: 38px auto;
-  border-radius: 50%;
-  background: #1d3832;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 12px rgba(139,216,193,.07);
-  transform: scale(.65);
-  transition: transform 4s ease-in-out;
+  width:185px;
+  height:185px;
+  margin:35px auto;
+  border-radius:50%;
+  background:#1d3832;
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 12px rgba(139,216,193,.07);
+  transform:scale(.65);
+  transition:transform 4s ease-in-out;
 }
 
 #word {
-  text-align: center;
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--accent);
+  text-align:center;
+  color:var(--accent);
+  font-weight:900;
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:15px;
 }
 
-.actions button { width: 100%; }
+.actions button { min-height:52px; }
 
 #help .card {
-  border-color: var(--danger-border);
-  background: var(--danger-bg);
+  background:#33291c;
+  border-color:#665033;
 }
 
 .help-call {
-  width: 100%;
-  margin-top: 12px;
-}
-
-#msg, #stillMsg {
-  font-weight: 800;
-  min-height: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:52px;
+  background:var(--accentDark);
+  color:var(--accent);
+  border:1px solid #315b4e;
+  border-radius:13px;
+  text-decoration:none;
+  font-weight:900;
+  margin-top:12px;
 }
 
 footer {
-  text-align: center;
-  margin-top: 65px;
-  font-size: .78rem;
-  color: var(--muted);
+  text-align:center;
+  margin-top:60px;
+  font-size:.78rem;
+  color:var(--muted);
 }
 
-[hidden] { display: none !important; }
+[hidden] { display:none !important; }
 
-@media(max-width: 380px) {
-  main { padding-left: 16px; padding-right: 16px; }
-  header { margin-bottom: 45px; }
-  #circle { width: 165px; height: 165px; }
+@media(max-width:380px) {
+  main { padding-left:15px; padding-right:15px; }
+  .brand { font-size:1.55rem; }
+  .nav-btn { padding:7px 9px; }
+  header { margin-bottom:40px; }
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none !important;
+    transition:none !important;
   }
 }
 </style>
@@ -318,12 +343,26 @@ footer {
 
 <header>
   <div class="brand">NEXT<span>.</span></div>
-  <div class="tag">YOUR AI SPACE</div>
+  <nav class="top-actions" aria-label="Chat controls">
+    <button class="nav-btn" id="historyBtn" aria-expanded="false">
+      History
+    </button>
+    <button class="nav-btn new-btn" id="newChatBtn">
+      + New chat
+    </button>
+  </nav>
 </header>
+
+<section id="historyPanel" class="history-panel" hidden>
+  <div class="history-heading">
+    <span>Recent conversations</span>
+    <button class="history-clear" id="clearHistory">Clear all</button>
+  </div>
+  <div id="historyList"></div>
+</section>
 
 <section id="home">
   <div class="emoji">✦</div>
-
   <div class="intro">
     <div class="eyebrow">A fresh start, one step at a time</div>
     <h1>You don't have to figure it all out.</h1>
@@ -333,14 +372,15 @@ footer {
   <label class="label" for="t">What's on your mind?</label>
 
   <textarea id="t" maxlength="1500"
-    placeholder="You can write freely. What's bothering you?"
-    aria-label="What is bothering you"></textarea>
+    placeholder="You can write freely. What's bothering you?"></textarea>
 
-  <button class="primary" id="go">Find my next step <span aria-hidden="true">&nbsp;→</span></button>
+  <button class="primary" id="go">
+    Find my next step →
+  </button>
 
   <p class="note">
-    Your text may be sent to an AI service to choose support.
-    Avoid names and private information. Your worry is not intentionally saved by this app.
+    Your message is sent to an AI service for processing.
+    Avoid sharing names or private information. This app does not intentionally save your messages permanently.
   </p>
 
   <p id="msg" role="status" aria-live="polite"></p>
@@ -364,10 +404,9 @@ footer {
   <div class="emoji">🪨</div>
   <div class="eyebrow">Take a pause</div>
   <h2>Let this moment pass.</h2>
-  <p>You can pause and take a moment away from what is bothering you.</p>
+  <p>Take a moment away from what is bothering you.</p>
 
-  <button id="stone" aria-label="Tap the stone five times"></button>
-
+  <button id="stone" aria-label="Tap the visual stone five times"></button>
   <p id="smashText" role="status" aria-live="polite">
     Tap the stone 5 times.
   </p>
@@ -377,9 +416,9 @@ footer {
   <div class="emoji">🌿</div>
   <div class="eyebrow">Take your time</div>
   <h2>Slow down.</h2>
-  <p>Follow the circle if it feels comfortable. Breathe gently. You can stop whenever you want.</p>
+  <p>Follow the circle if comfortable. Breathe gently. You can stop whenever you want.</p>
 
-  <div id="circle" role="img" aria-label="A slowly expanding and shrinking breathing circle"></div>
+  <div id="circle" role="img" aria-label="Breathing circle"></div>
   <p id="word" aria-live="polite">Get comfortable.</p>
 
   <button class="alt primary" id="snd">Play calm sound</button>
@@ -391,14 +430,14 @@ footer {
   <h2>You don't have to handle this alone.</h2>
 
   <div class="card">
-    <p>Please talk to a trusted person now. You deserve support. In India, Tele-MANAS provides free mental health support day and night. If you are in immediate danger, call 112.</p>
+    <p>Please reach out to a trusted person now. In India, Tele-MANAS provides free mental health support. If you are in immediate danger, call 112.</p>
   </div>
 
-  <a class="btn help-call" href="tel:14416">Call Tele-MANAS 14416</a>
-  <a class="btn help-call" href="tel:112">Call Emergency 112</a>
+  <a class="help-call" href="tel:14416">Call Tele-MANAS 14416</a>
+  <a class="help-call" href="tel:112">Call Emergency 112</a>
 </section>
 
-<div id="after" hidden>
+<section id="after" hidden>
   <div style="margin-top:30px">
     <p>Would you like to try something different?</p>
 
@@ -412,11 +451,9 @@ footer {
     <p id="stillMsg" role="status" aria-live="polite"></p>
     <button class="alt primary" id="still">I still need support</button>
   </div>
-</div>
+</section>
 
-<footer>
-  NEXT · A little progress is still progress.
-</footer>
+<footer>NEXT · A little progress is still progress.</footer>
 
 </main>
 
@@ -428,27 +465,40 @@ const DANGER =
 
 let text = "";
 let step = "";
+let busy = false;
 let timer = null;
 let hits = 0;
-let busy = false;
-let ac = null;
+let audioContext = null;
+
+// Temporary memory only. Nothing is stored in localStorage.
+let chatHistory = [];
+let currentChatId = null;
+
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2,7);
+}
 
 function quiet() {
-  if (ac) {
-    ac.close().catch(() => {});
-    ac = null;
+  if (audioContext) {
+    audioContext.close().catch(() => {});
+    audioContext = null;
   }
   $("snd").textContent = "Play calm sound";
 }
 
-function show(mode) {
+function stopBreathing() {
   clearInterval(timer);
   timer = null;
+}
+
+function show(mode) {
+  stopBreathing();
   quiet();
 
   $("stillMsg").textContent = "";
 
-  ["home", "step", "smash", "calm", "help"].forEach(id => {
+  ["home","step","smash","calm","help"].forEach(id => {
     $(id).hidden = id !== mode;
   });
 
@@ -456,42 +506,33 @@ function show(mode) {
 
   if (mode === "step") {
     $("stepText").textContent = step ||
-      "Write the problem as one line. Then choose one thing you can do about it in 10 minutes.";
+      "Write the problem as one line. Then choose one small thing you can do.";
   }
 
   if (mode === "smash") {
     hits = 0;
-    const stone = $("stone");
-    stone.textContent = text.slice(0, 120) || "Let it go";
-    stone.disabled = false;
-    stone.style.transform = "";
-    stone.style.opacity = "1";
+    $("stone").textContent = "Let this moment pass";
+    $("stone").disabled = false;
+    $("stone").style.opacity = "1";
     $("smashText").textContent = "Tap the stone 5 times.";
   }
 
   if (mode === "calm") {
     let inhale = false;
 
-    const breathe = () => {
+    $("circle").style.transform = "scale(.65)";
+    $("word").textContent = "Get comfortable.";
+
+    timer = setInterval(() => {
       inhale = !inhale;
       $("circle").style.transform =
         inhale ? "scale(1)" : "scale(.65)";
       $("word").textContent =
         inhale ? "Breathe in gently" : "Breathe out slowly";
-    };
-
-    $("circle").style.transform = "scale(.65)";
-    $("word").textContent = "Get comfortable.";
-
-    setTimeout(() => {
-      if (!$("calm").hidden) {
-        breathe();
-        timer = setInterval(breathe, 4000);
-      }
-    }, 100);
+    }, 4000);
   }
 
-  window.scrollTo({top: 0, behavior: "smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function guess(t) {
@@ -503,6 +544,119 @@ function guess(t) {
 
   return "step";
 }
+
+// HISTORY
+
+function saveHistory(userText,mode,stepText) {
+  if (mode === "help") return;
+
+  const existing = chatHistory.find(
+    item => item.id === currentChatId
+  );
+
+  if (existing) {
+    existing.text = userText;
+    existing.mode = mode;
+    existing.step = stepText || "";
+    existing.time = new Date().toLocaleTimeString([],{
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+  } else {
+    const item = {
+      id:makeId(),
+      text:userText,
+      mode:mode,
+      step:stepText || "",
+      time:new Date().toLocaleTimeString([],{
+        hour:"2-digit",
+        minute:"2-digit"
+      })
+    };
+
+    chatHistory.unshift(item);
+    currentChatId = item.id;
+  }
+
+  chatHistory = chatHistory.slice(0,20);
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = $("historyList");
+  list.replaceChildren();
+
+  if (!chatHistory.length) {
+    const empty = document.createElement("p");
+    empty.className = "history-empty";
+    empty.textContent = "No conversations yet. Start a new chat!";
+    list.appendChild(empty);
+    return;
+  }
+
+  chatHistory.forEach(chat => {
+    const button = document.createElement("button");
+    button.className = "history-item";
+
+    const title = document.createElement("span");
+    title.textContent =
+      chat.text.slice(0,65) +
+      (chat.text.length > 65 ? "..." : "");
+
+    const time = document.createElement("small");
+    time.textContent =
+      chat.time + " · " + chat.mode;
+
+    button.append(title,time);
+
+    button.onclick = () => {
+      currentChatId = chat.id;
+      text = chat.text;
+      step = chat.step;
+
+      $("t").value = chat.text;
+      $("historyPanel").hidden = true;
+      $("historyBtn").setAttribute("aria-expanded","false");
+
+      show(chat.mode);
+    };
+
+    list.appendChild(button);
+  });
+}
+
+$("historyBtn").onclick = () => {
+  const panel = $("historyPanel");
+  panel.hidden = !panel.hidden;
+
+  $("historyBtn").setAttribute(
+    "aria-expanded",
+    String(!panel.hidden)
+  );
+
+  if (!panel.hidden) renderHistory();
+};
+
+$("clearHistory").onclick = () => {
+  chatHistory = [];
+  currentChatId = null;
+  renderHistory();
+};
+
+$("newChatBtn").onclick = () => {
+  text = "";
+  step = "";
+  currentChatId = null;
+
+  $("t").value = "";
+  $("msg").textContent = "";
+  $("historyPanel").hidden = true;
+  $("historyBtn").setAttribute("aria-expanded","false");
+
+  show("home");
+};
+
+// AI REQUEST
 
 $("go").onclick = async () => {
   if (busy) return;
@@ -528,11 +682,11 @@ $("go").onclick = async () => {
   let mode = guess(text);
 
   try {
-    const res = await fetch("/api/sort", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({text}),
-      signal: AbortSignal.timeout(12000)
+    const res = await fetch("/api/sort",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text}),
+      signal:AbortSignal.timeout(12000)
     });
 
     if (!res.ok) throw new Error("API unavailable");
@@ -541,16 +695,17 @@ $("go").onclick = async () => {
 
     if (result.mode === "help") {
       mode = "help";
-    } else if (["step", "smash", "calm"].includes(result.mode)) {
+    } else if (
+      ["step","smash","calm"].includes(result.mode)
+    ) {
       mode = result.mode;
     }
 
     if (typeof result.step === "string") {
-      step = result.step.slice(0, 250);
+      step = result.step.slice(0,250);
     }
 
   } catch (error) {
-    // Use the local fallback if the API is unavailable.
     mode = guess(text);
   } finally {
     busy = false;
@@ -558,61 +713,75 @@ $("go").onclick = async () => {
     $("msg").textContent = "";
   }
 
+  if (mode !== "help") {
+    saveHistory(text,mode,step);
+  }
+
   show(mode);
 };
 
+// STONE
+
 $("stone").onclick = () => {
-  const stone = $("stone");
   if (hits >= 5) return;
 
   hits++;
 
-  stone.style.transform =
-    `scale(${1 - hits * .12}) rotate(${hits % 2 ? 5 : -5}deg)`;
+  $("stone").style.transform =
+    `scale(${1-hits*.08})`;
 
   if (hits >= 5) {
-    stone.disabled = true;
-    stone.style.opacity = "0";
+    $("stone").disabled = true;
     $("smashText").textContent =
       "Pause here. You can let this moment pass.";
   } else {
     $("smashText").textContent =
-      `${5 - hits} more taps.`;
+      `${5-hits} more taps.`;
   }
 };
 
+// CALM SOUND
+
 $("snd").onclick = () => {
-  if (ac) {
+  if (audioContext) {
     quiet();
     return;
   }
 
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
+  const Audio = window.AudioContext ||
+    window.webkitAudioContext;
+
+  if (!Audio) {
+    $("word").textContent = "Audio is not available in this browser.";
+    return;
+  }
 
   try {
-    ac = new Audio();
+    audioContext = new Audio();
 
-    if (ac.state === "suspended") ac.resume();
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
 
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0, ac.currentTime);
-    gain.gain.linearRampToValueAtTime(.035, ac.currentTime + 2);
+    const gain = audioContext.createGain();
+    gain.gain.value = .025;
+    gain.connect(audioContext.destination);
 
-    gain.connect(ac.destination);
-
-    [174, 261, 348].forEach(frequency => {
-      const oscillator = ac.createOscillator();
+    [174,261,348].forEach(frequency => {
+      const oscillator = audioContext.createOscillator();
       oscillator.frequency.value = frequency;
       oscillator.connect(gain);
       oscillator.start();
     });
 
     $("snd").textContent = "Stop sound";
+
   } catch (error) {
     quiet();
   }
 };
+
+// OTHER ACTIONS
 
 document.querySelectorAll("[data-m]").forEach(button => {
   button.onclick = () => show(button.dataset.m);
@@ -621,15 +790,19 @@ document.querySelectorAll("[data-m]").forEach(button => {
 $("still").onclick = () => {
   show("calm");
   $("stillMsg").textContent =
-    "Take your time. You can also talk to someone you trust or call Tele-MANAS 14416.";
+    "You can also talk to someone you trust or contact Tele-MANAS at 14416.";
 };
 
 $("back").onclick = () => {
   $("t").value = "";
   text = "";
   step = "";
+  currentChatId = null;
   show("home");
 };
+
+renderHistory();
 </script>
+
 </body>
 </html>
